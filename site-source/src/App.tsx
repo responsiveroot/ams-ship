@@ -1949,15 +1949,18 @@ function TrustBadges() {
   );
 }
 
+const TRACKING_BASE_URL = 'https://logixclouderp.com/ams/Shipments/Tracking/82c4f107-8ad7-4df7-93f8-19cbc61ddff2';
+
 function TrackShipment() {
   const [blNumber, setBlNumber] = useState('');
-  const [showPendingNote, setShowPendingNote] = useState(false);
+  const [trackingUrl, setTrackingUrl] = useState<string | null>(null);
 
   const handleTrack = (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: wire up to the carrier/co-loader tracking integration once the
-    // software developer shares the embed code.
-    setShowPendingNote(true);
+    const trimmed = blNumber.trim();
+    if (!trimmed) return;
+    const url = `${TRACKING_BASE_URL}?BlNo=${encodeURIComponent(trimmed)}&textColor=%23ffffff&theadColor=%23002473`;
+    setTrackingUrl(url);
   };
 
   return (
@@ -1996,10 +1999,16 @@ function TrackShipment() {
                 Track
               </button>
             </form>
-            {showPendingNote && (
-              <p className="mt-3 text-xs text-slate-500 text-center">
-                Tracking integration coming soon — please check back shortly.
-              </p>
+            {trackingUrl && (
+              <div className="mt-6 border-t-4 border-slate-100 pt-6">
+                <iframe
+                  src={trackingUrl}
+                  width="100%"
+                  height="520"
+                  style={{ border: 'none' }}
+                  title="AMS Evergreen Shipping LLC"
+                ></iframe>
+              </div>
             )}
           </div>
         </motion.div>
