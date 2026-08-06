@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowRight, ArrowLeft, FileText, Ship, Globe, Users, ChevronDown, CheckCircle2, Anchor, Plane, Package, FileCheck, Truck, Warehouse, ClipboardList, Box, ShoppingCart, Settings, Mail, Phone, MapPin, Facebook, Instagram } from 'lucide-react';
+import { ArrowRight, ArrowLeft, FileText, Ship, Globe, Users, ChevronDown, CheckCircle2, Anchor, Plane, Package, FileCheck, Truck, Warehouse, ClipboardList, Box, ShoppingCart, Settings, Mail, Phone, MapPin, Facebook, Instagram, Award, X, ZoomIn } from 'lucide-react';
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Link, useLocation, useParams, Navigate } from 'react-router-dom';
 
@@ -122,6 +122,29 @@ const teamData = {
     { name: 'Syamkumar', role: 'PRO', email: '' },
   ]
 };
+
+const certificatesData = [
+  {
+    title: 'ISO 9001:2015',
+    subtitle: 'Quality Management System — System Certification Services',
+    img: '/certificates/certificate-iso-9001.jpg',
+  },
+  {
+    title: 'GLA Membership',
+    subtitle: 'Global Logistics Alliance',
+    img: '/certificates/certificate-gla-membership.jpg',
+  },
+  {
+    title: 'OLO Guaranteed Membership',
+    subtitle: 'Orange Logistics Organization — 4 Year Member',
+    img: '/certificates/certificate-olo-membership.jpg',
+  },
+  {
+    title: 'PPL Networks',
+    subtitle: 'Certificate of Membership',
+    img: '/certificates/certificate-ppl-networks.jpg',
+  },
+];
 
 // --- SEO & METADATA ---
 function usePageMetadata(title: string, description: string, keywords: string = "") {
@@ -812,14 +835,16 @@ function AboutPage() {
     window.scrollTo(0, 0);
   }, []);
 
+  const [activeCertificate, setActiveCertificate] = useState<{ title: string; img: string } | null>(null);
+
   return (
     <main className="bg-slate-50 min-h-screen pb-24">
       {/* Hero Section */}
       <section className="relative h-[50vh] min-h-[400px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img 
-            src="https://images.unsplash.com/photo-1559297434-fae8a1916a79?q=80&w=1920&auto=format&fit=crop" 
-            alt="Shipping Port" 
+          <img
+            src="https://images.unsplash.com/photo-1559297434-fae8a1916a79?q=80&w=1920&auto=format&fit=crop"
+            alt="Shipping Port"
             className="w-full h-full object-cover"
             referrerPolicy="no-referrer"
           />
@@ -932,6 +957,87 @@ function AboutPage() {
           </motion.div>
         </div>
       </section>
+
+      {/* Certifications & Memberships */}
+      <section id="certifications" className="max-w-screen-2xl mx-auto px-6 mt-24">
+        <div className="text-center mb-16">
+          <h3 className="text-red-600 font-bold tracking-widest uppercase text-sm mb-4">Accreditations</h3>
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-blue-950">
+            Certifications &amp; Memberships
+          </h2>
+          <div className="w-24 h-1 bg-red-600 mx-auto mt-6"></div>
+          <p className="mt-6 text-lg text-slate-600 max-w-2xl mx-auto">
+            Our quality standards and global network affiliations are backed by internationally recognized certifications.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {certificatesData.map((cert, i) => (
+            <motion.button
+              key={cert.title}
+              type="button"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              onClick={() => setActiveCertificate({ title: cert.title, img: cert.img })}
+              className="group bg-white rounded-xl shadow-lg border border-slate-100 overflow-hidden text-left hover:shadow-2xl transition-shadow"
+            >
+              <div className="relative aspect-[4/5] bg-slate-50 overflow-hidden">
+                <img
+                  src={cert.img}
+                  alt={cert.title}
+                  className="w-full h-full object-contain p-4"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-blue-950/0 group-hover:bg-blue-950/40 transition-colors flex items-center justify-center">
+                  <ZoomIn className="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
+                </div>
+              </div>
+              <div className="p-5 flex items-start gap-3">
+                <Award className="w-5 h-5 text-red-600 shrink-0 mt-1" />
+                <div>
+                  <div className="font-display font-bold text-blue-950 leading-snug">{cert.title}</div>
+                  <div className="text-sm text-slate-500 mt-1">{cert.subtitle}</div>
+                </div>
+              </div>
+            </motion.button>
+          ))}
+        </div>
+      </section>
+
+      {/* Certificate Lightbox */}
+      <AnimatePresence>
+        {activeCertificate && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-blue-950/90 flex items-center justify-center p-6"
+            onClick={() => setActiveCertificate(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="relative max-w-3xl w-full bg-white rounded-xl overflow-hidden shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => setActiveCertificate(null)}
+                aria-label="Close"
+                className="absolute top-4 right-4 z-10 bg-white/90 hover:bg-white rounded-full p-2 shadow-md"
+              >
+                <X className="w-5 h-5 text-blue-950" />
+              </button>
+              <img src={activeCertificate.img} alt={activeCertificate.title} className="w-full max-h-[80vh] object-contain bg-slate-50" />
+              <div className="p-4 text-center font-display font-bold text-blue-950 border-t border-slate-100">
+                {activeCertificate.title}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </main>
   );
 }
@@ -1821,18 +1927,101 @@ function ContactPage() {
   );
 }
 
+function TrustBadges() {
+  return (
+    <section className="bg-white border-y border-slate-100 py-12">
+      <div className="max-w-screen-2xl mx-auto px-6">
+        <Link
+          to="/about-ams-evergreen-shipping-dubai#certifications"
+          className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6 group"
+        >
+          {certificatesData.map((cert) => (
+            <div key={cert.title} className="flex items-center gap-3 text-slate-600 group-hover:text-blue-950 transition-colors">
+              <Award className="w-6 h-6 text-red-600 shrink-0" />
+              <span className="font-display font-bold tracking-tight text-sm md:text-base whitespace-nowrap">
+                {cert.title}
+              </span>
+            </div>
+          ))}
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+function TrackShipment() {
+  const [blNumber, setBlNumber] = useState('');
+  const [showPendingNote, setShowPendingNote] = useState(false);
+
+  const handleTrack = (e: React.FormEvent) => {
+    e.preventDefault();
+    // TODO: wire up to the carrier/co-loader tracking integration once the
+    // software developer shares the embed code.
+    setShowPendingNote(true);
+  };
+
+  return (
+    <section className="relative py-14 bg-blue-950 overflow-hidden">
+      <div className="relative z-10 max-w-2xl mx-auto px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          <div className="bg-white p-6 md:p-8 shadow-2xl border-t-8 border-red-600">
+            <div className="flex items-center gap-3 mb-3 justify-center">
+              <Package className="text-red-600 shrink-0" size={22} />
+              <h2 className="text-xl md:text-2xl font-display font-black text-blue-950 tracking-tight">
+                Trace &amp; Track Your Shipment
+              </h2>
+            </div>
+            <p className="text-slate-600 text-sm mb-6 text-center">
+              Enter your BL Number to get real-time updates on your cargo location and delivery status.
+            </p>
+            <form onSubmit={handleTrack} className="flex flex-row gap-3">
+              <div className="relative flex-grow min-w-0">
+                <Ship className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={18} />
+                <input
+                  type="text"
+                  value={blNumber}
+                  onChange={(e) => setBlNumber(e.target.value)}
+                  placeholder="Enter BL No"
+                  className="w-full pl-9 pr-3 py-3 border-b-4 border-slate-300 text-sm md:text-base font-bold text-blue-950 placeholder-slate-400 bg-slate-50 focus:border-red-600 focus:outline-none transition-colors"
+                />
+              </div>
+              <button
+                type="submit"
+                className="bg-red-600 hover:bg-blue-950 text-white font-bold text-sm md:text-base px-5 md:px-8 py-3 uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shrink-0"
+              >
+                Track
+              </button>
+            </form>
+            {showPendingNote && (
+              <p className="mt-3 text-xs text-slate-500 text-center">
+                Tracking integration coming soon — please check back shortly.
+              </p>
+            )}
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
 function Home() {
   usePageMetadata(
-    'Home', 
+    'Home',
     'AMS Evergreen Shipping LLC - A leader in global logistics, sea freight, air freight, and JAFZA customs clearance solutions.',
     'global logistics, sea freight, air freight, customs clearance, warehousing, JAFZA, Dubai shipping'
   );
-  
+
   return (
     <main>
       <HeroSlider />
+      <TrackShipment />
       <About />
       <Services />
+      <TrustBadges />
       <Charges />
       <Contact />
     </main>
