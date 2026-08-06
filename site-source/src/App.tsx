@@ -1963,9 +1963,14 @@ function TrackShipment() {
     setTrackingUrl(url);
   };
 
+  const handleClear = () => {
+    setTrackingUrl(null);
+    setBlNumber('');
+  };
+
   return (
     <section className="relative py-14 bg-blue-950 overflow-hidden">
-      <div className="relative z-10 max-w-2xl mx-auto px-6">
+      <div className={`relative z-10 mx-auto px-6 transition-all duration-300 ${trackingUrl ? 'max-w-4xl' : 'max-w-2xl'}`}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -2000,14 +2005,28 @@ function TrackShipment() {
               </button>
             </form>
             {trackingUrl && (
-              <div className="mt-6 border-t-4 border-slate-100 pt-6">
+              <div className="mt-6 pt-6 md:mt-8 md:pt-8 border-t-4 border-slate-100">
+                <div className="flex items-center justify-between mb-4 gap-3">
+                  <h3 className="text-xs md:text-sm font-bold text-slate-500 uppercase tracking-widest">Tracking Result</h3>
+                  <button
+                    type="button"
+                    onClick={handleClear}
+                    aria-label="Clear tracking result"
+                    className="flex items-center gap-1.5 text-xs md:text-sm font-bold text-slate-500 hover:text-red-600 transition-colors shrink-0"
+                  >
+                    <X size={16} />
+                    Clear
+                  </button>
+                </div>
+                <div className="w-full overflow-x-auto">
                 <iframe
                   src={trackingUrl}
                   width="100%"
-                  height="520"
-                  style={{ border: 'none' }}
+                  height="600"
+                  style={{ border: 'none', minWidth: '320px' }}
                   title="AMS Evergreen Shipping LLC"
                 ></iframe>
+                </div>
               </div>
             )}
           </div>
