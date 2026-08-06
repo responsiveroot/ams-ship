@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ams-ship.com/sitemap.xml
